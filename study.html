@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agness's Study Corner</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #faf6fa;
+  color: #302438;
+}
+
+header {
+  background: linear-gradient(135deg, #29172f, #56334f);
+  color: white;
+  padding: 30px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+}
+
+header p {
+  color: #f0dce9;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+.motivation {
+  background: #f0e3ee;
+  border-left: 5px solid #9b638e;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.motivation h2 {
+  margin-top: 0;
+  color: #633d60;
+}
+
+select, button {
+  font-size: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #d8c8d8;
+}
+
+select {
+  background: white;
+  width: 100%;
+  margin: 10px 0 20px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.subject {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 12px;
+  border: 1px solid #eadfea;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  color: #593b59;
+}
+
+.subject:hover {
+  background: #f0e3ee;
+}
+
+#subjectPage {
+  display: none;
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 20px;
+  border: 1px solid #eadfea;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tabs button {
+  flex: 1;
+  background: #f0e3ee;
+  color: #593b59;
+  border: none;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #603d60;
+  color: white;
+}
+
+.content {
+  line-height: 1.7;
+  min-height: 130px;
+}
+
+.back {
+  background: #eee;
+  border: none;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.action {
+  background: #603d60;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #806d80;
+  font-size: 13px;
+}
+
+@media (max-width: 420px) {
+  .subjects {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  main {
+    padding: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Agness's Study Corner 📚</h1>
+  <p>A place to learn, grow and achieve your dreams.</p>
+</header>
+
+<main>
+
+<section class="motivation">
+  <h2>A message for you ❤️</h2>
+  <p>
+    Dear Agness, never underestimate the power of your hard work.
+    Every page you read, every problem you solve and every challenge
+    you overcome is bringing you closer to your dreams.
+  </p>
+  <p>
+    You do not have to know everything today. Just keep learning,
+    keep believing in yourself and never give up.
+  </p>
+  <strong>Your future is worth the effort. ❤️</strong>
+</section>
+
+<h2>Your learning journey</h2>
+<p>Select your current grade:</p>
+
+<select id="grade" onchange="changeGrade()">
+  <option value="10">Grade 10 – Revision</option>
+  <option value="11">Grade 11 – Preparation</option>
+</select>
+
+<h2 id="subjectHeading">Grade 10 Subjects</h2>
+<p>Choose a subject to begin studying.</p>
+
+<div class="subjects" id="subjects"></div>
+
+<section id="subjectPage">
+  <h2 id="subjectTitle"></h2>
+  <p id="gradeTitle"></p>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('notes', this)">📝 Notes</button>
+    <button onclick="showTab('papers', this)">📄 Past Papers</button>
+    <button onclick="showTab('quiz', this)">🧠 Quiz</button>
+  </div>
+
+  <div class="content" id="subjectContent"></div>
+
+  <button class="back" onclick="goBack()">← Back to subjects</button>
+</section>
+
+</main>
+
+<footer>
+  Made with love for Agness ❤️<br>
+  Learn today. Shine tomorrow.
+</footer>
+
+<script>
+const subjects = [
+  "Mathematics",
+  "English Language",
+  "Literature",
+  "Biology",
+  "Chemistry",
+  "Physics",
+  "Geography",
+  "History",
+  "Civic Education",
+  "Religious Education",
+  "Computer Studies"
+];
+
+let selectedSubject = "";
+let selectedTab = "notes";
+
+const quizQuestions = {
+  "Mathematics": {
+    question: "What is the value of 5 × 6?",
+    options: ["11", "25", "30", "35"],
+    answer: "30"
+  },
+  "English Language": {
+    question: "Which word is a noun?",
+    options: ["Quickly", "Beautiful", "School", "Run"],
+    answer: "School"
+  },
+  "Literature": {
+    question: "What is a character in a story?",
+    options: [
+      "The person or figure in the story",
+      "The title of the book",
+      "The number of chapters",
+      "The author's address"
+    ],
+    answer: "The person or figure in the story"
+  }
+};
+
+function changeGrade() {
+  const grade = document.getElementById("grade").value;
+  document.getElementById("subjectHeading").textContent =
+    "Grade " + grade + " Subjects";
+  document.getElementById("gradeTitle").textContent =
+    "Grade " + grade;
+
+  renderSubjects();
+}
+
+function renderSubjects() {
+  const container = document.getElementById("subjects");
+  container.innerHTML = "";
+
+  subjects.forEach(subject => {
+    const card = document.createElement("button");
+    card.className = "subject";
+    card.textContent = "📚 " + subject;
+    card.onclick = () => openSubject(subject);
+    container.appendChild(card);
+  });
+}
+
+function openSubject(subject) {
+  selectedSubject = subject;
+  selectedTab = "notes";
+
+  document.getElementById("subjects").style.display = "none";
+  document.getElementById("subjectPage").style.display = "block";
+  document.getElementById("subjectTitle").textContent = subject;
+
+  showTab("notes", document.querySelector(".tabs button"));
+  window.scrollTo(0, 0);
+}
+
+function showTab(tab, button) {
+  selectedTab = tab;
+
+  document.querySelectorAll(".tabs button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  const content = document.getElementById("subjectContent");
+
+  if (tab === "notes") {
+    content.innerHTML = `
+      <h3>Study Notes</h3>
+      <p>Notes and learning materials for ${selectedSubject} will be added here.</p>
+      <p>Use this section to revise important topics and explanations.</p>
+    `;
+  }
+
+  if (tab === "papers") {
+    content.innerHTML = `
+      <h3>Past Papers</h3>
+      <p>Past examination papers for ${selectedSubject} will be added here.</p>
+      <p>Practice papers will help you prepare for examinations.</p>
+    `;
+  }
+
+  if (tab === "quiz") {
+    showQuiz();
+  }
+}
+
+function showQuiz() {
+  const content = document.getElementById("subjectContent");
+  const quiz = quizQuestions[selectedSubject];
+
+  if (!quiz) {
+    content.innerHTML = `
+      <h3>Practice Quiz</h3>
+      <p>Quizzes for ${selectedSubject} are coming soon.</p>
+      <p>Each quiz will include questions, answers and explanations.</p>
+    `;
+    return;
+  }
+
+  content.innerHTML = `
+    <h3>${selectedSubject} Practice Quiz</h3>
+    <p>${quiz.question}</p>
+    <div id="quizOptions"></div>
+    <p id="quizResult"></p>
+  `;
+
+  const options = document.getElementById("quizOptions");
+
+  quiz.options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.className = "action";
+    btn.style.display = "block";
+    btn.style.width = "100%";
+    btn.style.margin = "8px 0";
+
+    btn.onclick = () => {
+      document.getElementById("quizResult").textContent =
+        option === quiz.answer
+          ? "Correct! Well done, Agness! 🎉"
+          : "Not quite. Try again! Keep learning. ❤️";
+    };
+
+    options.appendChild(btn);
+  });
+}
+
+function goBack() {
+  document.getElementById("subjectPage").style.display = "none";
+  document.getElementById("subjects").style.display = "grid";
+  window.scrollTo(0, 0);
+}
+
+renderSubjects();
+</script>
+
+</body>
+</html>
